@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guida a Google Sites per Insegnanti · IIS Mendel</title>
+<style>
+  :root{
+    --verde:#2e7d32;
+    --verde-scuro:#1b5e20;
+    --verde-chiaro:#4caf50;
+    --verde-tenue:#e8f5e9;
+    --bianco:#ffffff;
+    --grigio-bg:#f5f5f5;
+    --testo:#1a1a1a;
+    --testo-soft:#4a4a4a;
+    --bordo:#dfe6df;
+    --ombra: 0 2px 10px rgba(27,94,32,0.08);
+    --ombra-hover: 0 6px 20px rgba(27,94,32,0.14);
+  }
+
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--grigio-bg);
+    color:var(--testo);
+    line-height:1.6;
+  }
+
+  a{color:var(--verde-scuro);}
+
+  /* HEADER */
+  header.hero{
+    background:linear-gradient(135deg,var(--verde-scuro) 0%,var(--verde) 55%,var(--verde-chiaro) 100%);
+    color:var(--bianco);
+    padding:64px 24px 84px;
+    text-align:center;
+    position:relative;
+  }
+  header.hero .eyebrow{
+    display:inline-block;
+    background:rgba(255,255,255,0.16);
+    border:1px solid rgba(255,255,255,0.35);
+    padding:6px 16px;
+    border-radius:999px;
+    font-size:0.8rem;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    margin-bottom:18px;
+  }
+  header.hero h1{
+    font-size:clamp(2rem,4.5vw,3.2rem);
+    margin:0 0 14px;
+    font-weight:800;
+    letter-spacing:-0.01em;
+  }
+  header.hero p.subtitle{
+    max-width:640px;
+    margin:0 auto;
+    font-size:1.15rem;
+    color:rgba(255,255,255,0.92);
+  }
+  header.hero .wave{
+    position:absolute;
+    bottom:-1px;left:0;right:0;
+    line-height:0;
+  }
+
+  /* NAV rapida */
+  nav.toc{
+    max-width:980px;
+    margin:-48px auto 40px;
+    background:var(--bianco);
+    border-radius:16px;
+    box-shadow:var(--ombra);
+    padding:22px 26px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:8px 18px;
+    position:relative;
+    z-index:2;
+  }
+  nav.toc a{
+    text-decoration:none;
+    color:var(--testo);
+    font-size:0.92rem;
+    font-weight:600;
+    padding:8px 10px;
+    border-radius:8px;
+    display:flex;
+    align-items:center;
+    gap:8px;
+    transition:background .15s ease;
+  }
+  nav.toc a:hover{background:var(--verde-tenue);color:var(--verde-scuro);}
+  nav.toc a .num{
+    background:var(--verde);
+    color:#fff;
+    width:22px;height:22px;
+    border-radius:50%;
+    display:inline-flex;
+    align-items:center;justify-content:center;
+    font-size:0.72rem;
+    flex:none;
+  }
+
+  main{max-width:980px;margin:0 auto;padding:0 24px 40px;}
+
+  section.card{
+    background:var(--bianco);
+    border-radius:16px;
+    box-shadow:var(--ombra);
+    padding:36px clamp(20px,4vw,44px);
+    margin-bottom:28px;
+    scroll-margin-top:24px;
+  }
+
+  .kicker{
+    color:var(--verde);
+    font-weight:700;
+    font-size:0.8rem;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    margin-bottom:8px;
+  }
+  h2{
+    font-size:1.65rem;
+    margin:0 0 16px;
+    color:var(--verde-scuro);
+    display:flex;
+    align-items:center;
+    gap:12px;
+  }
+  h2 .badge{
+    background:var(--verde);
+    color:#fff;
+    width:36px;height:36px;
+    border-radius:10px;
+    display:inline-flex;
+    align-items:center;justify-content:center;
+    font-size:1.1rem;
+    flex:none;
+  }
+  h3{color:var(--verde-scuro);font-size:1.1rem;margin:22px 0 8px;}
+  p{color:var(--testo-soft);margin:0 0 14px;}
+  ul,ol{color:var(--testo-soft);padding-left:22px;}
+  li{margin-bottom:6px;}
+  strong{color:var(--testo);}
+
+  .grid-2{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:18px;
+    margin:18px 0;
+  }
+  @media (max-width:680px){.grid-2{grid-template-columns:1fr;}}
+
+  .box{
+    background:var(--verde-tenue);
+    border:1px solid var(--bordo);
+    border-radius:12px;
+    padding:18px 20px;
+  }
+  .box h4{margin:0 0 8px;color:var(--verde-scuro);font-size:1rem;}
+  .box p{margin:0;font-size:0.95rem;}
+
+  .steps{list-style:none;padding:0;margin:18px 0;counter-reset:step;}
+  .steps li{
+    counter-increment:step;
+    position:relative;
+    padding:12px 16px 12px 50px;
+    margin-bottom:10px;
+    background:var(--grigio-bg);
+    border-radius:10px;
+    border-left:4px solid var(--verde);
+  }
+  .steps li::before{
+    content:counter(step);
+    position:absolute;
+    left:14px;top:50%;
+    transform:translateY(-50%);
+    background:var(--verde);
+    color:#fff;
+    width:24px;height:24px;
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-size:0.8rem;
+    font-weight:700;
+  }
+
+  .tip{
+    display:flex;
+    gap:14px;
+    background:#fff8e6;
+    border:1px solid #f0dca6;
+    border-radius:12px;
+    padding:16px 18px;
+    margin:18px 0;
+  }
+  .tip .icon{font-size:1.3rem;flex:none;}
+  .tip p{margin:0;color:#6b5417;font-size:0.95rem;}
+
+  .warn{
+    display:flex;
+    gap:14px;
+    background:#fdecea;
+    border:1px solid #f4b8b0;
+    border-radius:12px;
+    padding:16px 18px;
+    margin:18px 0;
+  }
+  .warn .icon{font-size:1.3rem;flex:none;}
+  .warn p{margin:0;color:#8a2c22;font-size:0.95rem;}
+
+  table.perm{
+    width:100%;
+    border-collapse:collapse;
+    margin:16px 0;
+    font-size:0.93rem;
+  }
+  table.perm th,table.perm td{
+    border:1px solid var(--bordo);
+    padding:10px 12px;
+    text-align:left;
+  }
+  table.perm th{
+    background:var(--verde);
+    color:#fff;
+    font-weight:600;
+  }
+  table.perm tr:nth-child(even) td{background:var(--grigio-bg);}
+
+  /* FAQ accordion */
+  .faq-item{
+    border:1px solid var(--bordo);
+    border-radius:10px;
+    margin-bottom:10px;
+    overflow:hidden;
+  }
+  .faq-q{
+    width:100%;
+    text-align:left;
+    background:var(--grigio-bg);
+    border:none;
+    padding:14px 18px;
+    font-weight:700;
+    font-size:0.98rem;
+    color:var(--verde-scuro);
+    cursor:pointer;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+  }
+  .faq-q .arrow{transition:transform .2s ease;flex:none;}
+  .faq-item.open .faq-q .arrow{transform:rotate(180deg);}
+  .faq-a{
+    max-height:0;
+    overflow:hidden;
+    transition:max-height .25s ease;
+    padding:0 18px;
+  }
+  .faq-item.open .faq-a{padding:14px 18px;}
+  .faq-a p{margin:0;font-size:0.94rem;}
+
+  .checklist{list-style:none;padding:0;margin:18px 0;}
+  .checklist li{
+    display:flex;
+    align-items:flex-start;
+    gap:10px;
+    padding:8px 0;
+    border-bottom:1px dashed var(--bordo);
+    font-size:0.96rem;
+    color:var(--testo);
+  }
+  .checklist li:last-child{border-bottom:none;}
+  .checklist .check{
+    color:var(--verde);
+    font-weight:800;
+    flex:none;
+  }
+
+  .pill-row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;}
+  .pill{
+    background:var(--verde-tenue);
+    color:var(--verde-scuro);
+    font-size:0.82rem;
+    font-weight:600;
+    padding:5px 12px;
+    border-radius:999px;
+    border:1px solid var(--verde-chiaro);
+  }
+
+  /* FOOTER */
+  footer{
+    background:var(--verde-scuro);
+    color:rgba(255,255,255,0.9);
+    text-align:center;
+    padding:32px 24px;
+    margin-top:24px;
+    font-size:0.9rem;
+  }
+  footer strong{color:#fff;}
+  footer .school{font-weight:700;color:#fff;margin-bottom:4px;}
+  footer .credit{opacity:0.75;margin-top:6px;font-size:0.82rem;}
+
+  @media print{
+    nav.toc{display:none;}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <span class="eyebrow">Team Digitale IIS Mendel</span>
+  <h1>Google Sites per Insegnanti</h1>
+  <p class="subtitle">Costruire pagine e spazi digitali per la classe o per il dipartimento, senza scrivere una riga di codice. Una guida pensata per chi parte da zero.</p>
+</header>
+
+<nav class="toc" aria-label="Indice della guida">
+  <a href="#cosa"><span class="num">1</span>Cos'è</a>
+  <a href="#iniziare"><span class="num">2</span>Iniziare</a>
+  <a href="#anatomia"><span class="num">3</span>Anatomia pagina</a>
+  <a href="#pagine"><span class="num">4</span>Pagine e menu</a>
+  <a href="#contenuti"><span class="num">5</span>Contenuti</a>
+  <a href="#drive"><span class="num">6</span>Google Drive</a>
+  <a href="#temi"><span class="num">7</span>Temi e colori</a>
+  <a href="#permessi"><span class="num">8</span>Permessi</a>
+  <a href="#pubblicare"><span class="num">9</span>Pubblicare</a>
+  <a href="#problemi"><span class="num">10</span>Problemi comuni</a>
+  <a href="#checklist"><span class="num">11</span>Checklist</a>
+</nav>
+
+<main>
+
+  <section class="card" id="cosa">
+    <div class="kicker">Punto di partenza</div>
+    <h2><span class="badge">1</span>Cos'è Google Sites, in parole semplici</h2>
+    <p>Google Sites è lo strumento di Google Workspace che permette di creare pagine web trascinando blocchi con il mouse, esattamente come si organizza una diapositiva o un documento. Non serve conoscere HTML, CSS o linguaggi di programmazione.</p>
+    <div class="grid-2">
+      <div class="box">
+        <h4>Perché è comodo per la scuola</h4>
+        <p>È gratuito, gira sui server sicuri di Google e non consuma spazio dal proprio Drive. Nessun hosting da pagare, nessun server da mantenere.</p>
+      </div>
+      <div class="box">
+        <h4>Cosa puoi costruire</h4>
+        <p>La pagina di classe, il sito di un progetto, un piccolo hub con circolari e materiali per il tuo dipartimento, una raccolta di link per gli studenti.</p>
+      </div>
+    </div>
+    <div class="tip">
+      <span class="icon">💡</span>
+      <p><strong>Se sai organizzare una lezione, sai già costruire un sito.</strong> La logica è la stessa: scegli cosa mostrare, in che ordine e con che priorità.</p>
+    </div>
+  </section>
+
+  <section class="card" id="iniziare">
+    <div class="kicker">Primo passo</div>
+    <h2><span class="badge">2</span>Come iniziare un nuovo sito</h2>
+    <p>Ci sono due strade per aprire un nuovo progetto:</p>
+    <ol class="steps">
+      <li>Vai direttamente su <strong>sites.google.com</strong> con il tuo account scolastico e clicca sul pulsante "+" per creare un sito vuoto.</li>
+      <li>Oppure, meglio se il sito è legato a una cartella di dipartimento o di classe: apri <strong>Google Drive</strong>, entra nella cartella giusta, poi "Nuovo → Altro → Google Sites". In questo modo il file del sito nasce già ordinato dentro la cartella corretta e i colleghi lo ritrovano facilmente.</li>
+    </ol>
+    <h3>Foglio bianco o modello già pronto?</h3>
+    <div class="grid-2">
+      <div class="box">
+        <h4>📄 Tela vuota</h4>
+        <p>Ideale se hai già in mente come vuoi organizzare le sezioni. Massima libertà, si parte da zero.</p>
+      </div>
+      <div class="box">
+        <h4>🗂️ Galleria modelli</h4>
+        <p>Ottima per risparmiare tempo: si parte da un layout già bilanciato (es. modello "Intranet" o "Classe") e si personalizza ogni parte, testi compresi.</p>
+      </div>
+    </div>
+    <div class="tip">
+      <span class="icon">✏️</span>
+      <p>Dai subito un nome chiaro al file (es. "Sito 5PA - a.s. 2025/26"): è quello che vedi solo tu in Drive, diverso dal titolo che vedranno i visitatori.</p>
+    </div>
+  </section>
+
+  <section class="card" id="anatomia">
+    <div class="kicker">Le fondamenta</div>
+    <h2><span class="badge">3</span>L'anatomia di una pagina</h2>
+    <p>Ogni pagina di Google Sites è divisa in tre parti fisse, sempre nello stesso ordine:</p>
+    <table class="perm">
+      <tr><th>Parte</th><th>A cosa serve</th></tr>
+      <tr><td><strong>Intestazione (Header)</strong></td><td>Titolo, eventuale logo e menu di navigazione. Resta identica su tutte le pagine.</td></tr>
+      <tr><td><strong>Sezioni (Contenuti)</strong></td><td>Il cuore della pagina: testi, immagini, video, documenti incorporati, moduli.</td></tr>
+      <tr><td><strong>Piè di pagina (Footer)</strong></td><td>Contatti, link utili, note finali. Anche questo resta costante su tutte le pagine.</td></tr>
+    </table>
+    <h3>L'intestazione: il biglietto da visita</h3>
+    <p>Oltre a un colore a tinta unita, puoi caricare un'immagine banner: Google fa risaltare automaticamente il titolo scritto sopra. Due controlli utili:</p>
+    <ul>
+      <li><strong>Interruttore di leggibilità</strong>: scurisce leggermente lo sfondo per far risaltare il testo bianco sopra.</li>
+      <li><strong>Ancoraggio dell'immagine</strong>: decide quale parte della foto resta visibile quando lo schermo taglia l'immagine (es. su smartphone).</li>
+    </ul>
+  </section>
+
+  <section class="card" id="pagine">
+    <div class="kicker">Struttura</div>
+    <h2><span class="badge">4</span>Organizzare pagine e menu</h2>
+    <p>Il pannello laterale <strong>"Pagine"</strong> è il registro del sito: da lì aggiungi, riordini e nidifichi le pagine.</p>
+    <ul>
+      <li>Per aggiungere una pagina, clicca sul "+" in basso nel pannello Pagine.</li>
+      <li>Per creare sottopagine (es. una pagina "Materiali" con sotto "1° quadrimestre" e "2° quadrimestre"), trascina una pagina sopra l'altra nell'elenco. Si possono nidificare fino a 5 livelli.</li>
+      <li>Il menu di navigazione si aggiorna da solo man mano che riordini le pagine trascinandole.</li>
+    </ul>
+    <div class="grid-2">
+      <div class="box">
+        <h4>📄 Pagina cliccabile</h4>
+        <p>È una vera pagina con contenuti propri. Cliccandoci sopra nel menu, si apre.</p>
+      </div>
+      <div class="box">
+        <h4>📁 Sezione menu (dropdown)</h4>
+        <p>È solo una "cartella" vuota per raggruppare altre voci in un menu a tendina: non si apre da sola, non ha una pagina propria.</p>
+      </div>
+    </div>
+    <div class="tip">
+      <span class="icon">👁️</span>
+      <p>Puoi nascondere una pagina dal menu senza eliminarla: utile per archiviare vecchi materiali o per creare pagine raggiungibili solo tramite un link diretto.</p>
+    </div>
+  </section>
+
+  <section class="card" id="contenuti">
+    <div class="kicker">Riempire la pagina</div>
+    <h2><span class="badge">5</span>Inserire i contenuti</h2>
+    <p>Il pannello <strong>"Inserisci"</strong> è la tua scatola dei mattoncini. Due modalità:</p>
+    <div class="grid-2">
+      <div class="box">
+        <h4>🧱 Pezzi singoli</h4>
+        <p>Testo, immagini, pulsanti, menu a tendina comprimibili. Un doppio clic su un'area vuota apre subito un menu rapido per aggiungere testo.</p>
+      </div>
+      <div class="box">
+        <h4>🖼️ Blocchi di contenuto</h4>
+        <p>Layout preassemblati, perfetti per affiancare foto e testo senza dover sistemare l'allineamento a mano.</p>
+      </div>
+    </div>
+    <h3>La griglia magnetica</h3>
+    <p>Quando trascini o ridimensioni un elemento, Google Sites mostra colonne guida invisibili che allineano automaticamente tutto: è praticamente impossibile creare un layout disordinato.</p>
+    <h3>Gerarchia dei testi</h3>
+    <p>Usa sempre gli stili giusti (Titolo, Intestazione di sezione, Sottointestazione, Paragrafo) invece di ingrandire semplicemente il font a mano: aiuta l'orientamento visivo e rende la pagina leggibile anche da lettori per non vedenti.</p>
+  </section>
+
+  <section class="card" id="drive">
+    <div class="kicker">Il vero punto di forza</div>
+    <h2><span class="badge">6</span>Integrazione con Google Drive</h2>
+    <p>Il vantaggio più grande di Google Sites rispetto a un sito tradizionale è la sinergia con Drive: puoi incorporare Documenti, Fogli, Presentazioni, Moduli e persino intere cartelle direttamente nella pagina.</p>
+    <ul>
+      <li>Se modifichi il documento originale su Drive, la pagina web si aggiorna da sola, senza dover ripubblicare nulla per quel contenuto.</li>
+      <li>Incorporando un Modulo Google, chi visita la pagina risponde senza uscire dal sito: comodo per iscrizioni, sondaggi, richieste alla segreteria.</li>
+      <li>Incorporando una vista di Google Calendar, mantieni sempre visibile il calendario aggiornato di scrutini, consigli di classe o scadenze.</li>
+    </ul>
+    <div class="warn">
+      <span class="icon">⚠️</span>
+      <p><strong>Attenzione ai permessi:</strong> pubblicare il sito NON cambia automaticamente i permessi di condivisione dei singoli file. Se un file su Drive resta "Con limitazioni", chi visita il sito vedrà un riquadro vuoto o un errore, anche se il sito stesso è pubblico. Ricordati sempre di impostare il file su <strong>"Chiunque abbia il link" (visualizzatore)</strong> o sul dominio dell'istituto, prima di incorporarlo.</p>
+    </div>
+  </section>
+
+  <section class="card" id="temi">
+    <div class="kicker">Coerenza visiva</div>
+    <h2><span class="badge">7</span>Temi e identità grafica</h2>
+    <p>Il pannello <strong>"Temi"</strong>, nella colonna laterale destra, cambia con pochi clic colori, font e stile dei pulsanti su tutto il sito insieme.</p>
+    <div class="grid-2">
+      <div class="box">
+        <h4>Temi predefiniti</h4>
+        <p>Palette e font già curati da Google. Rapidi, sicuri, pronti in un clic: perfetti per un primo sito veloce.</p>
+      </div>
+      <div class="box">
+        <h4>Tema personalizzato</h4>
+        <p>Carica il logo dell'istituto, imposta i colori esatti (codici esadecimali) e scegli i font, per rispecchiare l'identità della scuola.</p>
+      </div>
+    </div>
+    <p>Per i siti collegati al sito ufficiale dell'istituto, il Team Digitale consiglia di usare la palette istituzionale IIS Mendel:</p>
+    <div class="pill-row">
+      <span class="pill" style="border-color:#2e7d32;">Verde primario #2e7d32</span>
+      <span class="pill" style="border-color:#1b5e20;">Verde scuro #1b5e20</span>
+      <span class="pill" style="border-color:#4caf50;">Verde chiaro #4caf50</span>
+      <span class="pill">Bianco #ffffff</span>
+      <span class="pill">Grigio chiaro #f5f5f5</span>
+    </div>
+  </section>
+
+  <section class="card" id="permessi">
+    <div class="kicker">Sicurezza e condivisione</div>
+    <h2><span class="badge">8</span>Chi vede e chi modifica: i ruoli</h2>
+    <p>I permessi di Google Sites funzionano esattamente come quelli di Drive: un file, le stesse logiche di condivisione.</p>
+    <table class="perm">
+      <tr><th>Ruolo</th><th>Cosa può fare</th></tr>
+      <tr><td><strong>Proprietario</strong></td><td>Controllo totale: gestisce dominio, proprietà e permessi degli altri.</td></tr>
+      <tr><td><strong>Editor</strong></td><td>Modifica il layout, aggiunge contenuti, può pubblicare la bozza (se autorizzato).</td></tr>
+      <tr><td><strong>Visualizzatore</strong></td><td>Naviga passivamente il sito pubblicato, senza poter modificare nulla.</td></tr>
+    </table>
+    <h3>Come limitare l'accesso al solo istituto</h3>
+    <p>Nel pannello di condivisione hai tre strade:</p>
+    <ol class="steps">
+      <li><strong>Con limitazioni</strong>: solo le persone o i gruppi che inserisci manualmente per email. Scelta più sicura per dati sensibili.</li>
+      <li><strong>Dominio istituzionale</strong>: visibile solo a chi accede con un account @ della scuola. È la scelta giusta per un'intranet tra colleghi.</li>
+      <li><strong>Pubblico sul Web</strong>: visibile a chiunque su Internet. Da evitare per materiali riservati o uso interno.</li>
+    </ol>
+    <div class="tip">
+      <span class="icon">👥</span>
+      <p>Se il sito è destinato a tanti colleghi, usa un <strong>Google Gruppo</strong> (es. tuttidocenti@...) invece di inserire un indirizzo alla volta: i permessi si aggiornano da soli quando qualcuno entra o esce dal gruppo.</p>
+    </div>
+  </section>
+
+  <section class="card" id="pubblicare">
+    <div class="kicker">Andare online</div>
+    <h2><span class="badge">9</span>Pubblicare il sito</h2>
+    <p>Finché non premi <strong>"Pubblica"</strong>, il sito resta una bozza visibile solo a te e agli editor. Le modifiche successive non sono mai in tempo reale: vanno ripubblicate ogni volta.</p>
+    <div class="grid-2">
+      <div class="box">
+        <h4>Strada A · Dominio gratuito</h4>
+        <p>Un indirizzo del tipo <em>sites.google.com/view/nomesito</em>, ospitato gratis dai server Google.</p>
+      </div>
+      <div class="box">
+        <h4>Strada B · Dominio personalizzato</h4>
+        <p>Se la scuola possiede un dominio Workspace, si può collegare un indirizzo dedicato tipo <em>docenti.istituto.edu.it</em>, tramite l'amministratore di sistema.</p>
+      </div>
+    </div>
+    <p>Prima di pubblicare, usa sempre l'icona <strong>Anteprima</strong> per controllare come appare la pagina su computer e su smartphone, e ricorda che <strong>Annulla</strong> e <strong>Ripristina</strong> sono sempre disponibili in caso di errore.</p>
+    <div class="tip">
+      <span class="icon">🔍</span>
+      <p>Se il sito è ad uso interno, ricordati di attivare, nelle impostazioni avanzate di pubblicazione, l'opzione che esclude il sito dai motori di ricerca (noindex): evita che finisca nei risultati di Google.</p>
+    </div>
+  </section>
+
+  <section class="card" id="problemi">
+    <div class="kicker">Risoluzione problemi</div>
+    <h2><span class="badge">10</span>Il problema più comune: errore 403</h2>
+    <p>Quando un documento o una cartella Drive incorporati mostrano un riquadro grigio o un blocco d'accesso, il sito principale funziona comunque: il problema riguarda solo quel singolo elemento.</p>
+
+    <div class="faq-item">
+      <button class="faq-q">Permessi del file non allineati a quelli del sito <span class="arrow">▾</span></button>
+      <div class="faq-a"><p>La causa più frequente. Sites non estende automaticamente i permessi della pagina ai file Drive incorporati. Vai su Drive, apri le impostazioni di condivisione del singolo file e imposta "Chiunque abbia il link" (o il dominio della scuola) come Visualizzatore.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">Il browser blocca i cookie di terze parti <span class="arrow">▾</span></button>
+      <div class="faq-a"><p>Succede spesso su Firefox o Safari: il browser blocca il riconoscimento dell'account Google dentro l'iframe. Soluzione rapida: aggiungere <em>/u/0/</em> nell'URL incorporato, oppure disattivare temporaneamente la protezione antitracciamento per i domini Google.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">Account personale e account scolastico in conflitto <span class="arrow">▾</span></button>
+      <div class="faq-a"><p>Se hai sia un account Gmail personale sia quello della scuola aperti insieme, il browser può provare ad autenticarsi con quello sbagliato. Disconnetti l'account non necessario oppure apri il sito in una finestra in incognito con solo l'account scolastico.</p></div>
+    </div>
+
+  </section>
+
+  <section class="card" id="checklist">
+    <div class="kicker">Prima di condividere il link</div>
+    <h2><span class="badge">✓</span>Checklist finale</h2>
+    <ul class="checklist">
+      <li><span class="check">✔</span>Modello o tela vuota scelti</li>
+      <li><span class="check">✔</span>Pagine create e menu di navigazione riordinato</li>
+      <li><span class="check">✔</span>Contenuti inseriti (testi, immagini, file Drive)</li>
+      <li><span class="check">✔</span>Permessi dei singoli file Drive verificati</li>
+      <li><span class="check">✔</span>Colori e tema applicati (palette istituzionale se collegato al sito Mendel)</li>
+      <li><span class="check">✔</span>Impostazioni di condivisione corrette (dominio scuola / con limitazioni)</li>
+      <li><span class="check">✔</span>Anteprima controllata su desktop e smartphone</li>
+      <li><span class="check">✔</span>Sito pubblicato e link testato in una finestra in incognito</li>
+    </ul>
+    <p>Non hai scritto una riga di codice: hai solo spostato, allineato e organizzato le tue idee. Lo spazio digitale è pronto.</p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="school">IIS Gregorio Mendel</div>
+  <div>Via Ferrazzi 15, 20035 Villa Cortese (MI)</div>
+  <div class="credit">Risorse create da Team Digitale del Mendel per gli insegnanti dell'Istituto.</div>
+</footer>
+
+<script>
+  document.querySelectorAll('.faq-q').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const item = btn.parentElement;
+      const answer = item.querySelector('.faq-a');
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i=>{
+        i.classList.remove('open');
+        i.querySelector('.faq-a').style.maxHeight = null;
+      });
+      if(!isOpen){
+        item.classList.add('open');
+        answer.style.maxHeight = answer.scrollHeight + 40 + 'px';
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
